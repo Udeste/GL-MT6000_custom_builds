@@ -1,10 +1,8 @@
 name: Build OpenWrt for GL-MT6000
 
+# Only releases + the gh-pages push need write access.
 permissions:
   contents: write
-  actions: write
-  pages: write
-  id-token: write
 
 on:
   workflow_dispatch:
@@ -24,7 +22,8 @@ concurrency:
 env:
   REMOTE_REPOSITORY: pesa1234/openwrt
   CONFIG_FILE: mt6000.config
-  GH_TOKEN: ${{ github.token }}
+  # GH_TOKEN is set only on the steps that call gh: the build runs third-party
+  # code (upstream tree, feeds) that must not see a repo-write token.
 
 jobs:
   check_commits:
@@ -38,6 +37,8 @@ jobs:
     steps:
       - name: Check for new commits in pesa1234 repo
         id: check_commits
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           remote_branch=$(git ls-remote https://github.com/${{ env.REMOTE_REPOSITORY }}.git "refs/heads/next-*" | sed -e 's|\(.*heads/\)||' | grep -viE 'test|beta' | sort -V | tail -n1)
           [ -n "$remote_branch" ] && latest_commit_sha=$(gh api "repos/${{ env.REMOTE_REPOSITORY }}/commits/${remote_branch}" --jq .sha)
@@ -68,11 +69,13 @@ jobs:
         with:
           repository: ${{ env.REMOTE_REPOSITORY }}
           ref: ${{ needs.check_commits.outputs.remote_branch }}
+          persist-credentials: false
 
       - name: Checkout current repository
         uses: actions/checkout@v6
         with:
           path: "builder_repo"
+          persist-credentials: false
 
       - name: Restore cache
         id: cache-restore
@@ -199,6 +202,8 @@ jobs:
           cname: gl-mt6000.udeste.net
 
       - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           RELEASE_DATE=$(date +%F)
           PAGES_BASE="https://gl-mt6000.udeste.net"
@@ -251,6 +256,8 @@ jobs:
             --notes "$NOTES"
 
       - name: Clean up old releases
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           # keep only the 10 most recent releases
           gh api repos/${{ github.repository }}/releases | jq -r '.[10:][] | "\(.id) \(.tag_name)"' | while read id tag; do
