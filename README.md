@@ -135,7 +135,7 @@ Read by [`files/etc/board.d/90_wireless`](files/etc/board.d/90_wireless):
 | Variable | Description | Fallback if unset |
 |---|---|---|
 | `wifi_ssid` | WiFi network name | `GL-MT6000` |
-| `wifi_key` | WiFi password (WPA2/WPA3 mixed, `sae-mixed`) | `changeme123` |
+| `wifi_key` | WiFi password (WPA2/WPA3 mixed, `sae-mixed`) | _none_ — WiFi is left unconfigured (OpenWrt default: disabled) |
 | `wifi_country` | Country code | `NL` |
 
 ### DDNS (Cloudflare)
