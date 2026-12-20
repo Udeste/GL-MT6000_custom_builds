@@ -3,37 +3,6 @@
 # Skip if already configured
 [ "$(uci -q get dhcp.odhcpd.maindhcp)" = "1" ] && exit 0
 
-has_host() {
-    local name="$1" i=0
-    while uci -q get "dhcp.@host[$i]" >/dev/null 2>&1; do
-        [ "$(uci -q get "dhcp.@host[$i].name")" = "$name" ] && return 0
-        i=$((i + 1))
-    done
-    return 1
-}
-
-# Add a static host from U-Boot env (dhcp_hostN_name/_mac/_ip, optional _duid).
-# hostid is derived from the last octet of the IP. Skipped if name/mac/ip are
-# missing or a host with the same name already exists.
-add_host() {
-    local idx="$1" name mac ip duid hostid
-    name=$(fw_printenv -n "dhcp_host${idx}_name" 2>/dev/null)
-    mac=$(fw_printenv -n "dhcp_host${idx}_mac" 2>/dev/null)
-    ip=$(fw_printenv -n "dhcp_host${idx}_ip" 2>/dev/null)
-    duid=$(fw_printenv -n "dhcp_host${idx}_duid" 2>/dev/null)
-    [ -n "$name" ] && [ -n "$mac" ] && [ -n "$ip" ] || return 0
-    has_host "$name" && return 0
-    hostid=$(printf '%02d' "${ip##*.}")
-    uci -q add dhcp host
-    uci -q set dhcp.@host[-1].name="$name"
-    uci -q set dhcp.@host[-1].ip="$ip"
-    uci -q add_list dhcp.@host[-1].mac="$mac"
-    uci -q set dhcp.@host[-1].hostid="$hostid"
-    uci -q set dhcp.@host[-1].leasetime='infinite'
-    [ -n "$duid" ] && uci -q add_list dhcp.@host[-1].duid="$duid"
-    return 0
-}
-
 # Configure LAN DHCP (odhcpd)
 uci set dhcp.lan=dhcp
 uci set dhcp.lan.interface='lan'
@@ -69,11 +38,6 @@ uci set dhcp.odhcpd.leasetrigger='/usr/lib/unbound/odhcpd.sh'
 uci set dhcp.odhcpd.loglevel='4'
 uci set dhcp.odhcpd.piodir='/tmp/odhcpd-piodir'
 uci set dhcp.odhcpd.hostsdir='/tmp/hosts'
-
-# Static hosts from U-Boot env
-for i in 0 1 2 3 4 5 6 7 8; do
-    add_host "$i"
-done
 
 uci commit dhcp
 exit 0
