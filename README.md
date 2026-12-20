@@ -22,7 +22,6 @@
   - [`files/etc/rc.local`](files/etc/rc.local) — Boot hook; the CPU-tuning scripts are present but commented out by default
   - [`files/etc/sysupgrade.conf`](files/etc/sysupgrade.conf) — Preserves `/etc/scripts/` and `/etc/unbound/unbound_srv.conf` across sysupgrades
   - [`files/etc/fw_env.config`](files/etc/fw_env.config) — Points `fw_printenv`/`fw_setenv` at the U-Boot env partition
-  - [`files/etc/dropbear/`](files/etc/dropbear/) — SSH `authorized_keys` and host keys
 
 > **Note:** Each `uci-defaults` script starts with an idempotence guard: it checks whether the configuration it manages is already present and exits early if so. Settings are applied on genuine first boot only and never clobber an existing (possibly hand-tuned) config — including when the scripts re-run after a sysupgrade that restored the config backup.
 
