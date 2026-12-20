@@ -17,10 +17,10 @@
   - [`files/etc/scripts/`](files/etc/scripts/) — Runtime tuning and WiFi automation scripts (see [Scripts](#scripts))
   - [`files/etc/crontabs/root`](files/etc/crontabs/root) — Scheduled jobs (see [Cron jobs](#cron-jobs))
   - [`files/etc/hotplug.d/iface/30-unbound-cache`](files/etc/hotplug.d/iface/30-unbound-cache) — Dumps/restores the unbound DNS cache across WAN up/down events
-  - [`files/etc/unbound/unbound_srv.conf`](files/etc/unbound/unbound_srv.conf) — Raw unbound `server:` options included by the UCI integration (cache/slab tuning); `local-data` records are appended at first boot from U-Boot env by `91_my_unbound_localdata`
+  - [`files/etc/unbound/unbound_srv.conf`](files/etc/unbound/unbound_srv.conf) — Raw unbound `server:` options included by the UCI integration (cache/slab tuning); `private-domain` is appended at first boot from U-Boot env by `91_my_unbound_private_domain`; `local-data` records are maintained by hand on the router
   - [`files/etc/board.d/`](files/etc/board.d/) — Board setup: hostname, root password, timezone, WiFi SSID/key/country (loaded from U-Boot env, see [U-Boot Environment Variables](#u-boot-environment-variables))
   - [`files/etc/rc.local`](files/etc/rc.local) — Boot hook; the CPU-tuning scripts are present but commented out by default
-  - [`files/etc/sysupgrade.conf`](files/etc/sysupgrade.conf) — Preserves `/etc/scripts/` across sysupgrades
+  - [`files/etc/sysupgrade.conf`](files/etc/sysupgrade.conf) — Preserves `/etc/scripts/` and `/etc/unbound/unbound_srv.conf` across sysupgrades
   - [`files/etc/fw_env.config`](files/etc/fw_env.config) — Points `fw_printenv`/`fw_setenv` at the U-Boot env partition
   - [`files/etc/dropbear/`](files/etc/dropbear/) — SSH `authorized_keys` and host keys
 
@@ -32,7 +32,7 @@
 - WiFi UCODE scripts for faster boot
 - WireGuard support (`wg0` config, peers and firewall zone come from a LuCI backup, not from this repo; manual firewall setup in [`docs/wireguard-firewall.md`](docs/wireguard-firewall.md))
 - Cloudflare DDNS
-- **unbound** recursive DNS resolver (`unbound-daemon`, `luci-app-unbound`) with cache persistence across WAN drops
+- **unbound** DNS resolver (`unbound-daemon`, `luci-app-unbound`) forwarding to Quad9 over DoT (recursive fallback), with cache persistence across WAN drops
 - ACME / Let's Encrypt (`acme`, `acme-acmesh`, `acme-acmesh-dnsapi`)
 - Avahi (mDNS)
 - `collectd` + `luci-app-statistics` for monitoring (CPU, RAM, network, thermals, etc.)
@@ -156,14 +156,13 @@ Read by [`files/etc/uci-defaults/90_my_network`](files/etc/uci-defaults/90_my_ne
 |---|---|
 | `dhcp_default_duid` | Default DHCPv6 DUID (`network.globals.dhcp_default_duid`) |
 
-### Unbound local DNS records
+### Unbound private domain
 
-Read by [`files/etc/uci-defaults/91_my_unbound_localdata`](files/etc/uci-defaults/91_my_unbound_localdata), which appends `local-data:` records to [`unbound_srv.conf`](files/etc/unbound/unbound_srv.conf) at first boot:
+Read by [`files/etc/uci-defaults/91_my_unbound_private_domain`](files/etc/uci-defaults/91_my_unbound_private_domain), which appends `private-domain:` to [`unbound_srv.conf`](files/etc/unbound/unbound_srv.conf) at first boot. `local-data:` records are not in U-Boot env: edit them on the router in LuCI (Services → Recursive DNS → Files → Edit: Server). `sysupgrade.conf` keeps the file across upgrades and it is part of the config backup.
 
 | Variable | Description |
 |---|---|
-| `unbound_private_domain` | Personal domain: used for `private-domain:` in `unbound_srv.conf`, and by [`90_my_unbound`](files/etc/uci-defaults/90_my_unbound) for `domain_insecure` and the Cloudflare DoT forward zone `wg.<domain>.` |
-| `unbound_localN` (N = 0…15) | One record per slot: `<fqdn> <ipv4> [<ipv6>]` — emits an `A` record and, if the third field is present, an `AAAA` record |
+| `unbound_private_domain` | Personal domain: used for `private-domain:` in `unbound_srv.conf`, and by [`90_my_unbound`](files/etc/uci-defaults/90_my_unbound) for the Cloudflare DoT forward zone `wg.<domain>.` |
 
 ## Recovery
 

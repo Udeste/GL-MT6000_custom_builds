@@ -1,0 +1,15 @@
+#!/bin/sh
+
+# Append the private domain (U-Boot env unbound_private_domain) to
+# unbound_srv.conf. local-data records are not managed here: edit them in LuCI
+# (Services → Recursive DNS → Files → Edit: Server); sysupgrade.conf keeps them.
+
+SRV_CONF="/etc/unbound/unbound_srv.conf"
+
+# Skip if already populated (e.g. file restored by sysupgrade)
+grep -q "^private-domain:" "$SRV_CONF" 2>/dev/null && exit 0
+
+PRIVATE_DOMAIN=$(fw_printenv -n unbound_private_domain 2>/dev/null)
+[ -n "$PRIVATE_DOMAIN" ] && printf 'private-domain: "%s"\n' "$PRIVATE_DOMAIN" >> "$SRV_CONF"
+
+exit 0
