@@ -30,7 +30,7 @@
 
 **Added:**
 - WiFi UCODE scripts for faster boot
-- WireGuard VPN server (port 51545) with up to 7 peers
+- WireGuard support (`wg0` config, peers and firewall zone come from a LuCI backup, not from this repo; manual firewall setup in [`docs/wireguard-firewall.md`](docs/wireguard-firewall.md))
 - Cloudflare DDNS
 - **unbound** recursive DNS resolver (`unbound-daemon`, `luci-app-unbound`) with cache persistence across WAN drops
 - ACME / Let's Encrypt (`acme`, `acme-acmesh`, `acme-acmesh-dnsapi`)
@@ -147,21 +147,6 @@ Read by [`files/etc/uci-defaults/90_my_ddns`](files/etc/uci-defaults/90_my_ddns)
 | `ddns_cf_lookup_host` | Hostname to resolve for IP check |
 | `ddns_cf_domain` | Domain in `subdomain@example.com` format |
 | `ddns_cf_password` | Cloudflare API token |
-
-### WireGuard
-
-Read by [`files/etc/uci-defaults/90_my_wireguard`](files/etc/uci-defaults/90_my_wireguard) (skipped if `network.wg0` already exists):
-
-| Variable | Description |
-|---|---|
-| `wg0_priv_key` | Server private key |
-| `wg0_peer1_priv_key` / `wg0_peer1_pub_key` / `wg0_peer1_desc` | Peer 1 keys and description (fallback `Peer1`) |
-| `wg0_peer2_priv_key` / `wg0_peer2_pub_key` / `wg0_peer2_desc` | Peer 2 keys and description (fallback `Peer2`) |
-| `wg0_peer3_priv_key` / `wg0_peer3_pub_key` / `wg0_peer3_desc` | Peer 3 keys and description (fallback `Peer3`) |
-| `wg0_peer4_priv_key` / `wg0_peer4_pub_key` / `wg0_peer4_desc` | Peer 4 keys and description (fallback `Peer4`) |
-| `wg0_peer5_priv_key` / `wg0_peer5_pub_key` / `wg0_peer5_desc` | Peer 5 keys and description (fallback `Peer5`) |
-| `wg0_peer6_priv_key` / `wg0_peer6_pub_key` / `wg0_peer6_desc` | Peer 6 keys and description (fallback `Peer6`) |
-| `wg0_peer7_priv_key` / `wg0_peer7_pub_key` / `wg0_peer7_desc` | Peer 7 keys and description (fallback `Peer7`) |
 
 ### Network
 
