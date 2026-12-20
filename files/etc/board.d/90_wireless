@@ -5,9 +5,11 @@ WIFI_SSID=$(fw_printenv -n wifi_ssid 2>/dev/null)
 WIFI_KEY=$(fw_printenv -n wifi_key 2>/dev/null)
 WIFI_COUNTRY=$(fw_printenv -n wifi_country 2>/dev/null)
 
+# No key in U-Boot env → keep OpenWrt's default (WiFi disabled) rather than a public password
+[ -n "$WIFI_KEY" ] || exit 0
+
 # Set defaults if any of the values are missing
 WIFI_SSID=${WIFI_SSID:-"GL-MT6000"}
-WIFI_KEY=${WIFI_KEY:-"changeme123"}
 WIFI_COUNTRY=${WIFI_COUNTRY:-"NL"}
 
 board_config_update
