@@ -156,19 +156,6 @@ Read by [`files/etc/uci-defaults/90_my_network`](files/etc/uci-defaults/90_my_ne
 |---|---|
 | `dhcp_default_duid` | Default DHCPv6 DUID (`network.globals.dhcp_default_duid`) |
 
-### Static DHCP hosts
-
-Read by [`files/etc/uci-defaults/90_my_dhcp`](files/etc/uci-defaults/90_my_dhcp). Up to 9 static leases (`N` = 0…8), each defined by:
-
-| Variable | Description |
-|---|---|
-| `dhcp_hostN_name` | Hostname (required) |
-| `dhcp_hostN_mac` | MAC address (required) |
-| `dhcp_hostN_ip` | Static IPv4 address (required; the IPv6 `hostid` is derived from its last octet) |
-| `dhcp_hostN_duid` | DHCPv6 DUID (optional) |
-
-A host slot is skipped entirely if `name`, `mac`, or `ip` is missing. All static leases are created with `leasetime='infinite'`.
-
 ### Unbound local DNS records
 
 Read by [`files/etc/uci-defaults/91_my_unbound_localdata`](files/etc/uci-defaults/91_my_unbound_localdata), which appends `local-data:` records to [`unbound_srv.conf`](files/etc/unbound/unbound_srv.conf) at first boot:
