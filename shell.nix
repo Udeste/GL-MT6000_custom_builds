@@ -21,9 +21,9 @@ pkgs.mkShell {
 
     # ── Paths ───────────────────────────────────────────────────────
     # BUILDER_DIR = questo repo (config + overlay). OPENWRT_DIR = albero
-    # OpenWrt (default: ./openwrt dentro il repo, git-ignored), sovrascrivibile.
+    # OpenWrt (default: ../openwrt accanto al repo, fuori dal repo), sovrascrivibile.
     export BUILDER_DIR="$PWD"
-    export OPENWRT_DIR="''${OPENWRT_DIR:-$PWD/openwrt}"
+    export OPENWRT_DIR="''${OPENWRT_DIR:-$PWD/../openwrt}"
     mkdir -p "$OPENWRT_DIR"
     OPENWRT_DIR="$(cd "$OPENWRT_DIR" && pwd)"   # normalizza a path assoluto
 
