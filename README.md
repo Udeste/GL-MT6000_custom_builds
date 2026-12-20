@@ -92,11 +92,10 @@ Located in [`files/etc/scripts/`](files/etc/scripts/) and preserved across sysup
 | `wifi_off.sh` | Night mode: lowers 2.4 GHz TX power and disables the 5 GHz radio |
 | `wifi_on.sh` | Restores 2.4 GHz TX power and re-enables the 5 GHz radio |
 | `best_wifi_channels.sh` | Auto-selects the least-congested 2.4 GHz channel (1/6/11) |
-| `aql_tuning.sh` | Tunes 802.11 AQL queue limits (latency vs. bandwidth) |
 | `airtime_fairness.sh` | Forces airtime-fairness + deficit mode on both radios |
 | `manual_interrupts.sh` | Pins NIC/WiFi IRQs and RPS/XPS to specific CPU cores |
 
-The CPU/WiFi tuning scripts (`aql_tuning.sh`, `manual_interrupts.sh`, `airtime_fairness.sh`) are wired into [`rc.local`](files/etc/rc.local) but commented out — uncomment to enable at boot.
+The CPU/WiFi tuning scripts (`manual_interrupts.sh`, `airtime_fairness.sh`) are wired into [`rc.local`](files/etc/rc.local) but commented out — uncomment to enable at boot.
 
 ## Cron jobs
 

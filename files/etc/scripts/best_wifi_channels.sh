@@ -49,28 +49,8 @@ if ! iwinfo "$IFACE" info >/dev/null 2>&1; then
     exit 1
 fi
 
-# Find the radio device (radio0, radio1, etc)
-RADIO=""
-for radio_name in radio0 radio1 radio2 radio3; do
-    radio_iface=$(uci get wireless.${radio_name}.device 2>/dev/null || echo "")
-    if [ -n "$radio_iface" ]; then
-        # Check if this radio's interface matches
-        radio_mode=$(uci get wireless.default_${radio_name}.mode 2>/dev/null || echo "ap")
-        if [ "$radio_mode" = "ap" ]; then
-            test_iface=$(uci get wireless.default_${radio_name}.ifname 2>/dev/null || echo "${radio_name}-ap0")
-            if echo "$IFACE" | grep -q "$radio_name"; then
-                RADIO="$radio_name"
-                break
-            fi
-        fi
-    fi
-done
-
-if [ -z "$RADIO" ]; then
-    # Fallback: assume radio0 for 2.4GHz
-    RADIO="radio0"
-    echo "Warning: Could not determine radio name, assuming $RADIO"
-fi
+# radio0 is the 2.4GHz radio on the GL-MT6000 (see uci-defaults/90_my_wireless)
+RADIO="radio0"
 
 echo "==================================================================="
 echo "WiFi Channel Optimizer - 2.4GHz"
