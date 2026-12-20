@@ -71,6 +71,9 @@ echo ">>> Removing old bins"
 rm -fr bin/*
 
 echo ">>> Updating feeds..."
+# Extra feed: vantage LuCI theme. grep guard keeps reruns on a reused tree idempotent.
+[ -f feeds.conf ] || cp feeds.conf.default feeds.conf
+grep -q '^src-git vantage ' feeds.conf || echo 'src-git vantage https://github.com/anothaDev/luci-theme-vantage.git' >> feeds.conf
 ./scripts/feeds update -a
 ./scripts/feeds install -a
 # run again because sometimes it misses some dependencies
