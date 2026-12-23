@@ -216,36 +216,11 @@ jobs:
           gh release delete "${{ needs.check_commits.outputs.release_prefix }}-${RELEASE_DATE}" --cleanup-tag -y --repo "${{ github.repository }}" ||:
 
           NOTES=$(cat << EOF
-          ### 🔄 Main Repository
-          - **Repository:** [${{ env.REMOTE_REPOSITORY }}](https://github.com/${{ env.REMOTE_REPOSITORY }})
-          - **Branch:** ${{ needs.check_commits.outputs.remote_branch }}
-          - **Commit:** ${{ needs.check_commits.outputs.latest_commit_sha }}
+          **Base:** [${{ env.REMOTE_REPOSITORY }}](https://github.com/${{ env.REMOTE_REPOSITORY }}) \`${{ needs.check_commits.outputs.remote_branch }}\` @ ${{ needs.check_commits.outputs.latest_commit_sha }}
 
-          ---
+          **Download:** [${SYSUPGRADE_PATH##*/}](${SYSUPGRADE_URL}) · [all files](${PAGES_BASE})
 
-          ## ⚠️ Heavily Customized Build — Read Before Flashing
-
-          This build is tailored for **MY** Flint 2 (GL-MT6000) and based on **MY PREFERENCES** and [pesa1234](https://github.com/pesa1234)'s [work](https://forum.openwrt.org/t/mt6000-custom-build-with-luci-and-some-optimization-kernel-6-12-x/185241).
-
-          ### 🔑 U-Boot Environment Variables Required
-          Several values are read from the **U-Boot environment** at boot time — if not set, flashing this image **will brick your router**. 🧱
-
-          ### 📖 Before You Proceed
-          Read the README for the required variables, how to set them and recovery options.
-
-          > **Do not use** these firmwares unless you have the exact same setup. **Fork and adapt instead.** 🚨
-
-          ---
-
-          ### 📝 Build Information
-          - **Target:** [Flint 2 (GL-MT6000)](https://openwrt.org/toh/gl.inet/gl-mt6000)
-          - **Configuration:** [${{ env.CONFIG_FILE }}](${{ env.CONFIG_FILE }})
-
-          ---
-
-          ### 📦 Downloads
-          - **Sysupgrade:** [${SYSUPGRADE_PATH##*/}](${SYSUPGRADE_URL})
-          - **All packages & files:** [GitHub Pages](${PAGES_BASE})
+          > ⚠️ Personal build — needs U-Boot env vars set or it **will brick** your router. See the README; fork and adapt instead.
           EOF
           )
 
