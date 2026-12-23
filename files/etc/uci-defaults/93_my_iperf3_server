@@ -1,0 +1,6 @@
+#!/bin/sh
+
+# Init scripts from files/ are not enabled automatically; enable on first boot.
+/etc/init.d/iperf3-server enable
+
+exit 0
