@@ -1,0 +1,14 @@
+#!/bin/sh
+
+# scripts/feeds lists every extra feed in distfeeds.list as
+# downloads.openwrt.org/snapshots/packages/<arch>/<feed>, which 404s for vantage.
+# Its packages are published with this build on our own Pages folder, next to the
+# core feed, so derive that folder from the core line. distfeeds.list is replaced
+# by every new image, so this runs (and is needed) on each first boot.
+
+F=/etc/apk/repositories.d/distfeeds.list
+
+BASE=$(sed -n 's|/targets/.*/packages/packages\.adb$||p' "$F" | head -n1)
+[ -n "$BASE" ] && sed -i "s|^https://downloads\.openwrt\.org/snapshots/packages/\([^/]*\)/vantage/packages\.adb$|$BASE/packages/\1/vantage/packages.adb|" "$F"
+
+exit 0
