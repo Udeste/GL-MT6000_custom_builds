@@ -1,0 +1,26 @@
+Package: luci-app-vantage
+Version: 1.4.1-r1
+Depends: libc, luci-base, rpcd, rpcd-mod-iwinfo, rpcd-mod-ucode, ucode-mod-fs, ucode-mod-nl80211, ucode-mod-rtnl, ucode-mod-ubus, ucode-mod-uci
+Provides: luci-app-vantage-any
+Source: feeds/vantage/luci-app-vantage
+License: GPL-3.0-or-later
+Section: luci
+URL: https://github.com/anothaDev/luci-theme-vantage
+Maintainer: anothaDev <10740588+anothaDev@users.noreply.github.com>
+Architecture: all
+Installed-Size: 696217
+Description: Live network dashboard (landing page under admin/dashboard): device, uplink, radios, SSIDs and stations with health and experience scores. Read-only except for station names and stations set not to warn about their signal, which are kept in /etc/config/vantage.
+
+Package: luci-theme-vantage
+Version: 1.4.1-r1
+Depends: libc, luci-base, ucode>=2026.02.27
+Provides: luci-theme-vantage-any
+Source: feeds/vantage/luci-theme-vantage
+License: GPL-3.0-or-later OFL-1.1
+Section: luci
+URL: https://github.com/anothaDev/luci-theme-vantage
+Maintainer: anothaDev <10740588+anothaDev@users.noreply.github.com>
+Architecture: all
+Installed-Size: 522903
+Description: A console-style LuCI theme: icon rail with flyouts, breadcrumb, page tabs, Ctrl+K command palette, light and dark modes.
+
