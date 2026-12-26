@@ -6,4 +6,4 @@
 
 0 0 * * * /etc/init.d/acme renew
 
-*/5 * * * * /etc/scripts/bandsteer
+*/5 7-23 * * * /etc/scripts/bandsteer

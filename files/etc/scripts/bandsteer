@@ -33,7 +33,7 @@ uci.foreach('wireless', 'wifi-iface', i => {
     if (band[i.device] == '5g') TO ??= name;
 });
 
-syslog(LOG_INFO, `from=${FROM ?? "none"} to=${TO ?? "none"}`);
+// syslog(LOG_INFO, `from=${FROM ?? "none"} to=${TO ?? "none"}`);
 
 if (!FROM || !TO)
     exit(0);
@@ -42,7 +42,7 @@ const to = ubus.call(TO, 'get_status');
 
 // Nowhere to send anyone while 5 GHz is down or checking for radar.
 if (to?.status != 'ENABLED' || from?.ssid != to.ssid) {
-    syslog(LOG_INFO, `skip: 5 GHz status=${to?.status} ssid2g=${from?.ssid} ssid5g=${to?.ssid}`);
+    // syslog(LOG_INFO, `skip: 5 GHz status=${to?.status} ssid2g=${from?.ssid} ssid5g=${to?.ssid}`);
     exit(0);
 }
 
@@ -50,12 +50,12 @@ const target = ubus.call(TO, 'rrm_nr_get_own')?.value?.[2];
 const clients = ubus.call(FROM, 'get_clients')?.clients;
 
 if (!target || !clients) {
-    syslog(LOG_INFO, "skip: no 5 GHz neighbor report or client list");
+    // syslog(LOG_INFO, "skip: no 5 GHz neighbor report or client list");
     exit(0);
 }
 
 let steered = 0;
-syslog(LOG_INFO, `${length(clients)} client(s) on ${FROM}`);
+// syslog(LOG_INFO, `${length(clients)} client(s) on ${FROM}`);
 
 for (let addr, client in clients) {
     const sig = `${addr} (${client.signal} dBm)`;
