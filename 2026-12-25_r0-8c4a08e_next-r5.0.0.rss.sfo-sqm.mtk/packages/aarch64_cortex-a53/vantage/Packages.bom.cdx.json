@@ -1,0 +1,40 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.4",
+  "serialNumber": "urn:uuid:5133d2ba-1bd0-5b3e-94c1-b1b5c3bd7c07",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-23T19:25:10Z"
+  },
+  "components": [
+    {
+      "name": "luci-app-vantage",
+      "version": "1.4.1-r1",
+      "type": "application",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-3.0-or-later"
+          }
+        }
+      ]
+    },
+    {
+      "name": "luci-theme-vantage",
+      "version": "1.4.1-r1",
+      "type": "application",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-3.0-or-later"
+          }
+        },
+        {
+          "license": {
+            "name": "OFL-1.1"
+          }
+        }
+      ]
+    }
+  ]
+}
